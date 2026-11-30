@@ -1,0 +1,117 @@
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');}
+
+/* Industrial Dark look, same tokens as the Ledger app. Dark is the default;
+   the light theme overrides the tokens on :root[data-theme='light']. */
+:root {
+  color-scheme: dark;
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ink:#09090b; --panel:#18181b; --edge:#3f3f46;
+  --brand:#22d3ee; --brand-deep:#06b6d4; --ok:#10b981; --warn:#f97316; --crit:#ef4444;
+  --fg:#f4f4f5; --sub:#d4d4d8; --dim:#a1a1aa; --faint:#8a8a94; --on-brand:#09090b;
+  --radius-card:1rem; --radius-panel:1.5rem; --duration-base:.25s;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ink:#f1f5f9; --panel:#ffffff; --edge:#cbd5e1;
+  --brand:#0e7490; --brand-deep:#155e75; --ok:#036649; --warn:#9a3412; --crit:#b91c1c;
+  --fg:#18181b; --sub:#3f3f46; --dim:#52525b; --faint:#55627a; --on-brand:#ffffff;
+}
+* { box-sizing:border-box; scrollbar-width:thin; scrollbar-color:var(--edge) var(--panel); }
+body { margin:0; background:var(--ink); color:var(--fg); font:16px/1.55 var(--font-sans); -webkit-font-smoothing:antialiased; }
+main { max-width:760px; margin:0 auto; padding:16px; display:grid; gap:14px; }
+.top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.tools { display:flex; gap:8px; }
+h1 { margin:0; font-size:1.9rem; font-weight:800; color:var(--brand); }
+h2 { margin:0 0 8px; font-size:1.1rem; font-weight:700; }
+h3 { margin:8px 0; font-size:1rem; font-weight:600; }
+.muted { color:var(--dim); }
+.hint { color:var(--faint); font-size:.85rem; margin:4px 0 0; }
+.notice { background:var(--panel); border:1px solid var(--brand); border-radius:var(--radius-card); padding:10px 14px; margin:0; font-size:.9rem; color:var(--sub); }
+.card { background:rgb(24 24 27 / .9); border:1px solid rgb(63 63 70 / .5); border-radius:var(--radius-card); padding:16px; }
+:root[data-theme='light'] .card { background:rgb(255 255 255 / .85); border-color:rgb(203 213 225 / .9); }
+summary { cursor:pointer; font-weight:700; }
+.grid { display:grid; grid-template-columns:1fr; gap:14px; }
+@media (min-width:640px) { .grid { grid-template-columns:1fr 1fr; } }
+.field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.label, label { font-size:.85rem; font-weight:600; color:var(--sub); }
+input[type=text], select { width:100%; padding:10px 12px; font:inherit; font-family:var(--font-mono); color:var(--fg); background:var(--ink); border:1px solid var(--edge); border-radius:.75rem; }
+select { font-family:var(--font-sans); }
+input[type=text]:focus, select:focus { border-color:var(--brand); }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+.row { display:flex; gap:8px; }
+button { font:inherit; font-weight:600; padding:10px 14px; border-radius:.75rem; border:1px solid var(--brand); background:var(--brand); color:var(--on-brand); cursor:pointer; transition:background var(--duration-base); }
+button:hover { background:var(--brand-deep); border-color:var(--brand-deep); color:#fff; }
+button.ghost { background:transparent; color:var(--brand); }
+button.ghost:hover { background:rgb(34 211 238 / .12); color:var(--brand); }
+.seg { display:flex; border:1px solid var(--edge); border-radius:.75rem; overflow:hidden; }
+.seg label { flex:1; margin:0; font-weight:500; position:relative; }
+.seg input { position:absolute; opacity:0; pointer-events:none; }
+.seg span { display:block; text-align:center; padding:10px; cursor:pointer; }
+.seg input:checked + span { background:var(--brand); color:var(--on-brand); font-weight:700; }
+.seg input:focus-visible + span { outline:2px solid var(--brand); outline-offset:-2px; }
+.check label { display:flex; gap:8px; align-items:flex-start; font-weight:500; }
+.check input { accent-color:var(--brand); margin-top:4px; }
+.line { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--edge); }
+.line.strong { font-weight:700; }
+.num { font-family:var(--font-mono); direction:ltr; unicode-bidi:isolate; text-align:end; }
+.big { padding:6px 0 12px; }
+.bigNum { font-size:2rem; font-weight:700; color:var(--brand); text-align:start; }
+[dir='rtl'] .bigNum { text-align:right; }
+.cap { color:var(--warn); margin:8px 0 0; font-size:.9rem; }
+ul { margin:0; padding-inline-start:20px; color:var(--sub); }
+footer { text-align:center; padding:8px 0 24px; }
+a { color:var(--brand); }
+[hidden] { display:none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+
+details > summary { list-style:none; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+details > summary::-webkit-details-marker { display:none; }
+details > summary::after { content:'+'; font-family:var(--font-mono); color:var(--brand); font-size:1.3rem; line-height:1; }
+details[open] > summary::after { content:'\2212'; }
+details[open] > summary { margin-bottom:12px; }
+.seg.compact { flex:0 0 auto; }
+.seg.compact span { padding:10px 14px; white-space:nowrap; }
+.row > input[type=text] { flex:1; min-width:0; }
+
+/* v2 polish */
+.top { align-items:center; }
+.tools { align-items:center; gap:8px; }
+h1 { font-size:1.7rem; line-height:1.2; }
+#tagline { margin:2px 0 0; font-size:.95rem; }
+.icon-btn { width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; background:transparent; color:var(--brand); border:1px solid var(--edge); border-radius:999px; }
+.icon-btn:hover { background:rgb(34 211 238 / .12); border-color:var(--brand); color:var(--brand); }
+button.small { padding:6px 12px; font-size:.85rem; border-radius:999px; border-color:var(--edge); }
+button.small:hover { border-color:var(--brand); }
+.seg label { display:flex; }
+.seg span { flex:1; display:flex; align-items:center; justify-content:center; }
+.seg.compact { align-self:stretch; }
+.result h2 { margin-bottom:14px; }
+.big { padding:16px; margin-bottom:12px; border-radius:var(--radius-card); background:rgb(34 211 238 / .08); border:1px solid rgb(34 211 238 / .3); display:grid; gap:2px; }
+.bigLabel { color:var(--dim); font-size:.9rem; }
+.bigNum { font-size:2.1rem; font-weight:700; line-height:1.2; color:var(--brand); text-align:start; word-break:break-word; }
+.bigSub { color:var(--dim); font-size:.9rem; }
+.bigYear { color:var(--sub); font-size:.95rem; text-align:start; margin-top:6px; }
+[dir='rtl'] .bigNum, [dir='rtl'] .bigYear { text-align:right; }
+.stats { display:grid; gap:0; }
+.stats .line { padding:12px 2px; }
+.stats .line:last-child { border-bottom:0; }
+.cap { margin:12px 0 0; padding:10px 12px; border:1px solid rgb(249 115 22 / .4); border-radius:.75rem; background:rgb(249 115 22 / .08); }
+footer { padding:12px 0 28px; }
+.btn-link { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--edge); border-radius:.75rem; color:var(--fg); text-decoration:none; font-weight:600; background:var(--panel); }
+.btn-link:hover { border-color:var(--brand); color:var(--brand); }
+.seg label { flex:1 1 0; min-width:0; }
+.seg.compact { display:grid; grid-template-columns:1fr 1fr; flex:0 0 auto; } .seg.compact label { flex:none; } .seg.compact span { padding:10px 12px; }
+
+.resultHead { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.resultHead h2 { margin:0; }
+.resultHead .seg.compact span { padding:6px 12px; font-size:.85rem; }
+.resultHead .seg.compact { margin-inline-start:auto; }
