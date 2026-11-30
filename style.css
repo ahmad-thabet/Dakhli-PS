@@ -114,3 +114,4 @@ footer { padding:12px 0 28px; }
 .resultHead { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
 .resultHead h2 { margin:0; }
 .resultHead .seg.compact span { padding:6px 12px; font-size:.85rem; }
+.resultHead .seg.compact { margin-inline-start:auto; }
