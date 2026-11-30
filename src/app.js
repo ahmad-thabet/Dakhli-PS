@@ -75,15 +75,18 @@ function renderResult() {
   } else {
     const nodes = [];
     const big = el('div', undefined, 'big');
-    big.append(el('div', T.takeHome, 'muted'));
-    big.append(el('div', `${ltr(`${money(out.takeHomeMonthly)} ILS`)} ${T.perMonth}`, 'bigNum num'));
-    big.append(el('div', `${ltr(`${money(out.takeHomeAnnual)} ILS`)} ${T.perYear}`, 'num'));
-    if (foreign) big.append(el('div', `${ltr(inCur(out.takeHomeMonthly))} ${T.perMonth}  |  ${ltr(inCur(out.takeHomeAnnual))} ${T.perYear}`, 'muted num'));
+    big.append(el('div', T.takeHome, 'bigLabel'));
+    big.append(el('div', ltr(`${money(out.takeHomeMonthly)} ILS`), 'bigNum num'));
+    big.append(el('div', T.perMonth, 'bigSub'));
+    big.append(el('div', `${ltr(`${money(out.takeHomeAnnual)} ILS`)} ${T.perYear}`, 'bigYear num'));
+    if (foreign) big.append(el('div', `${ltr(inCur(out.takeHomeMonthly))} ${T.perMonth}`, 'bigYear num'));
     nodes.push(big);
-    nodes.push(row(`${T.incomeTax} (${T.perMonth})`, both(out.taxMonthly)));
-    nodes.push(row(`${T.incomeTax} (${T.perYear})`, both(out.tax)));
-    nodes.push(row(T.effective, pct(out.effectiveRateBp)));
-    if (foreign) nodes.push(row(T.rate, `1 ${out.currency} = ${out.rate} ILS`));
+    const stats = el('div', undefined, 'stats');
+    nodes.push(stats);
+    stats.append(row(`${T.incomeTax} (${T.perMonth})`, both(out.taxMonthly)));
+    stats.append(row(`${T.incomeTax} (${T.perYear})`, both(out.tax)));
+    stats.append(row(T.effective, pct(out.effectiveRateBp)));
+    if (foreign) stats.append(row(T.rate, ltr(`1 ${out.currency} = ${out.rate} ILS`)));
     for (const key of out.notes) nodes.push(el('p', T.notes[key], 'cap'));
     fill(result, nodes);
   }
@@ -152,7 +155,10 @@ function renderStatic() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
   document.documentElement.dataset.theme = state.theme;
-  setText('themeBtn', state.theme === 'dark' ? T.themeToLight : T.themeToDark);
+  $('themeBtn').setAttribute('aria-label', state.theme === 'dark' ? T.themeToLight : T.themeToDark);
+  $('themeBtn').title = state.theme === 'dark' ? T.themeToLight : T.themeToDark;
+  $('iconMoon').hidden = state.theme !== 'dark'; // icon shows the current theme
+  $('iconSun').hidden = state.theme !== 'light';
   document.title = T.title;
   const map = {
     appName: T.appName, tagline: T.tagline, langBtn: T.langButton, privacy: T.privacy,
@@ -163,7 +169,7 @@ function renderStatic() {
     lblFunds: T.funds, fundsHint: T.fundsHint, periodHint: T.periodHint, lblStudents: T.students,
     lblHousing: T.housing, housingHint: T.housingHint, lblHouseBuild: T.houseBuild,
     resultTitle: T.resultTitle, howTitle: T.howTitle, rulesTitle: T.rulesTitle,
-    disclaimerTitle: T.disclaimerTitle, ghLink: T.github,
+    disclaimerTitle: T.disclaimerTitle, ghText: T.github,
   };
   for (const [id, text] of Object.entries(map)) setText(id, text);
   fill($('disclaimers'), T.disclaimers.map((x) => el('li', x)));

@@ -3,7 +3,7 @@ export const TEXT = {
   ar: {
     title: 'دخلي: حاسبة صافي الراتب في فلسطين',
     appName: 'دخلي',
-    tagline: 'احسب ضريبة الدخل وصافي راتبك. كل شيء يُحسب على جهازك.',
+    tagline: 'صافي راتبك بعد الضريبة',
     langButton: 'English',
     themeToLight: 'الوضع الفاتح',
     themeToDark: 'الوضع الداكن',
@@ -90,7 +90,7 @@ export const TEXT = {
   en: {
     title: 'Dakhli: Palestine take-home pay calculator',
     appName: 'Dakhli',
-    tagline: 'Estimate your income tax and take-home pay. Everything is calculated on your device.',
+    tagline: 'Your take-home pay after tax',
     langButton: 'العربية',
     themeToLight: 'Light theme',
     themeToDark: 'Dark theme',

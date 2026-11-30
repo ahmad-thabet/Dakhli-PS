@@ -81,3 +81,32 @@ details[open] > summary { margin-bottom:12px; }
 .seg.compact { flex:0 0 auto; }
 .seg.compact span { padding:10px 14px; white-space:nowrap; }
 .row > input[type=text] { flex:1; min-width:0; }
+
+/* v2 polish */
+.top { align-items:center; }
+.tools { align-items:center; gap:8px; }
+h1 { font-size:1.7rem; line-height:1.2; }
+#tagline { margin:2px 0 0; font-size:.95rem; }
+.icon-btn { width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; background:transparent; color:var(--brand); border:1px solid var(--edge); border-radius:999px; }
+.icon-btn:hover { background:rgb(34 211 238 / .12); border-color:var(--brand); color:var(--brand); }
+button.small { padding:6px 12px; font-size:.85rem; border-radius:999px; border-color:var(--edge); }
+button.small:hover { border-color:var(--brand); }
+.seg label { display:flex; }
+.seg span { flex:1; display:flex; align-items:center; justify-content:center; }
+.seg.compact { align-self:stretch; }
+.result h2 { margin-bottom:14px; }
+.big { padding:16px; margin-bottom:12px; border-radius:var(--radius-card); background:rgb(34 211 238 / .08); border:1px solid rgb(34 211 238 / .3); display:grid; gap:2px; }
+.bigLabel { color:var(--dim); font-size:.9rem; }
+.bigNum { font-size:2.1rem; font-weight:700; line-height:1.2; color:var(--brand); text-align:start; word-break:break-word; }
+.bigSub { color:var(--dim); font-size:.9rem; }
+.bigYear { color:var(--sub); font-size:.95rem; text-align:start; margin-top:6px; }
+[dir='rtl'] .bigNum, [dir='rtl'] .bigYear { text-align:right; }
+.stats { display:grid; gap:0; }
+.stats .line { padding:12px 2px; }
+.stats .line:last-child { border-bottom:0; }
+.cap { margin:12px 0 0; padding:10px 12px; border:1px solid rgb(249 115 22 / .4); border-radius:.75rem; background:rgb(249 115 22 / .08); }
+footer { padding:12px 0 28px; }
+.btn-link { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--edge); border-radius:.75rem; color:var(--fg); text-decoration:none; font-weight:600; background:var(--panel); }
+.btn-link:hover { border-color:var(--brand); color:var(--brand); }
+.seg label { flex:1 1 0; min-width:0; }
+.seg.compact { display:grid; grid-template-columns:1fr 1fr; flex:0 0 auto; } .seg.compact label { flex:none; } .seg.compact span { padding:10px 12px; }
