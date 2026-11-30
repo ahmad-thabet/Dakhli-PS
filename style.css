@@ -36,7 +36,7 @@ h3 { margin:8px 0; font-size:1rem; font-weight:600; }
 .muted { color:var(--dim); }
 .hint { color:var(--faint); font-size:.85rem; margin:4px 0 0; }
 .notice { background:var(--panel); border:1px solid var(--brand); border-radius:var(--radius-card); padding:10px 14px; margin:0; font-size:.9rem; color:var(--sub); }
-.card { background:rgb(24 24 27 / .9); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgb(63 63 70 / .5); border-radius:var(--radius-card); padding:16px; }
+.card { background:rgb(24 24 27 / .9); border:1px solid rgb(63 63 70 / .5); border-radius:var(--radius-card); padding:16px; }
 :root[data-theme='light'] .card { background:rgb(255 255 255 / .85); border-color:rgb(203 213 225 / .9); }
 summary { cursor:pointer; font-weight:700; }
 .grid { display:grid; grid-template-columns:1fr; gap:14px; }
