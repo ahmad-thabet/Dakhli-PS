@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Dakhli</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <h1 id="appName"></h1>
+        <p id="tagline" class="muted"></p>
+      </div>
+      <div class="tools"><button type="button" id="themeBtn" class="ghost"></button><button type="button" id="langBtn" class="ghost"></button></div>
+    </header>
+
+    <p id="privacy" class="notice"></p>
+
+    <section class="card" aria-labelledby="inputsTitle">
+      <div class="grid">
+        <div class="field">
+          <label for="currency" id="lblCurrency"></label>
+          <select id="currency"></select>
+        </div>
+        <div class="field" id="rateField" hidden>
+          <label for="rate" id="lblRate"></label>
+          <div class="row">
+            <input id="rate" type="text" inputmode="decimal" autocomplete="off" dir="ltr">
+            <button type="button" id="refreshBtn" class="ghost"></button>
+          </div>
+          <p id="rateStatus" class="hint" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="salary" id="lblSalary"></label>
+          <input id="salary" type="text" inputmode="decimal" autocomplete="off" dir="ltr">
+        </div>
+        <div class="field">
+          <span class="label" id="lblPeriod"></span>
+          <div class="seg" role="radiogroup" aria-labelledby="lblPeriod">
+            <label><input type="radio" name="period" value="monthly" checked><span id="optMonthly"></span></label>
+            <label><input type="radio" name="period" value="annual"><span id="optAnnual"></span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" id="lblSector"></span>
+          <div class="seg" role="radiogroup" aria-labelledby="lblSector">
+            <label><input type="radio" name="sector" value="private" checked><span id="optPrivate"></span></label>
+            <label><input type="radio" name="sector" value="public"><span id="optPublic"></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="transport" id="lblTransport"></label>
+          <input id="transport" type="text" inputmode="decimal" autocomplete="off" dir="ltr">
+        </div>
+
+        <div class="field">
+          <label for="funds" id="lblFunds"></label>
+          <input id="funds" type="text" inputmode="decimal" autocomplete="off" dir="ltr">
+          <p id="fundsHint" class="hint"></p>
+        </div>
+        <div class="field">
+          <label for="students" id="lblStudents"></label>
+          <select id="students"><option>0</option><option>1</option><option>2</option></select>
+        </div>
+
+        <div class="field">
+          <label for="housing" id="lblHousing"></label>
+          <input id="housing" type="text" inputmode="decimal" autocomplete="off" dir="ltr">
+          <p id="housingHint" class="hint"></p>
+        </div>
+        <div class="field check">
+          <label><input type="checkbox" id="houseBuild"><span id="lblHouseBuild"></span></label>
+        </div>
+      </div>
+      <p id="periodHint" class="hint"></p>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <h2 id="resultTitle"></h2>
+      <div id="result"></div>
+    </section>
+
+    <details class="card" open>
+      <summary id="howTitle"></summary>
+      <div id="how"></div>
+    </details>
+
+    <details class="card">
+      <summary id="rulesTitle"></summary>
+      <div id="rulesPanel"></div>
+    </details>
+
+    <section class="card">
+      <h2 id="disclaimerTitle"></h2>
+      <ul id="disclaimers"></ul>
+    </section>
+
+    <footer>
+      <a id="ghLink" href="https://github.com/ahmad-thabet/Dakhli-PS" rel="noopener noreferrer" target="_blank"></a>
+    </footer>
+  </main>
+</body>
+</html>

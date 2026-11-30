@@ -1,0 +1,9 @@
+{
+  "name": "dakhli-ps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Palestine take-home pay calculator. Client-side only.",
+  "license": "MIT",
+  "scripts": { "test": "node --test", "start": "python3 -m http.server 8080" }
+}
