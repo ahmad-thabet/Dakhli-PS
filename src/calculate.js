@@ -5,7 +5,7 @@
 // inputs: {
 //   currency: 'ILS'|'USD'|..., rate: ILS per 1 unit of currency (ignored for ILS),
 //   salary, period: 'monthly'|'annual', sector: 'private'|'public',
-//   transport, funds   (same currency and period as salary),
+//   transport (amount, or percent of gross when transportMode is 'percent'), funds   (same currency and period as salary),
 //   students: 0..2, housingInterest (yearly, same currency), houseBuilding: boolean
 // }
 import { LIMITS } from './rules.js';
@@ -41,7 +41,11 @@ export function calculate(raw, rules) {
   const gross = money(input.salary);
   // Transportation: private sector only, lower of amount paid or 10% of gross.
   const sector = input.sector === 'public' ? 'public' : 'private';
-  const transportEntered = money(input.transport);
+  // Transportation: a fixed amount, or a percent of gross salary.
+  const transportEntered =
+    input.transportMode === 'percent'
+      ? Math.round((gross * Math.round(clean(input.transport, LIMITS.percentMax) * 100)) / 10000)
+      : money(input.transport);
   const transportLimit = Math.round((gross * rules.transportCapShareBp) / 10000);
   let transport = 0;
   if (sector === 'private') {

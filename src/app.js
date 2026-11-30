@@ -4,7 +4,7 @@
 import { RULES, CURRENCIES, LIMITS } from './rules.js';
 import { calculate } from './calculate.js';
 import { fetchRate, acceptRate } from './rates.js';
-import { lockInput, toNumber } from './inputs.js';
+import { lockInput, toNumber, lockValue } from './inputs.js';
 import { TEXT } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -41,6 +41,7 @@ function readInputs() {
     period: document.querySelector('input[name="period"]:checked').value,
     sector: document.querySelector('input[name="sector"]:checked').value,
     transport: toNumber($('transport').value),
+    transportMode: document.querySelector('input[name="tmode"]:checked').value,
     funds: toNumber($('funds').value),
     students: Number($('students').value),
     housingInterest: toNumber($('housing').value),
@@ -157,7 +158,8 @@ function renderStatic() {
     appName: T.appName, tagline: T.tagline, langBtn: T.langButton, privacy: T.privacy,
     lblCurrency: T.currency, lblRate: T.rate, refreshBtn: T.refresh, lblSalary: T.salary,
     lblPeriod: `${T.monthly} / ${T.annual}`, optMonthly: T.monthly, optAnnual: T.annual,
-    lblSector: T.sector, optPrivate: T.private, optPublic: T.public, lblTransport: T.transport,
+    lblSector: T.sector, optPrivate: T.private, optPublic: T.public, lblTransport: T.transport, secIncome: T.secIncome, secDeductions: T.secDeductions, optTAmount: T.tAmount,
+    transportHint: document.querySelector('input[name="tmode"]:checked').value === 'percent' ? T.transportHintPercent : T.transportHintAmount,
     lblFunds: T.funds, fundsHint: T.fundsHint, periodHint: T.periodHint, lblStudents: T.students,
     lblHousing: T.housing, housingHint: T.housingHint, lblHouseBuild: T.houseBuild,
     resultTitle: T.resultTitle, howTitle: T.howTitle, rulesTitle: T.rulesTitle,
@@ -211,7 +213,19 @@ function init() {
   for (const c of CURRENCIES) sel.append(new Option(c, c));
   sel.value = RULES.currency;
   const amount = { max: LIMITS.amountMax, decimals: LIMITS.amountDecimals };
-  for (const id of ['salary', 'transport', 'funds', 'housing']) lockInput($(id), amount, renderResult);
+  for (const id of ['salary', 'funds', 'housing']) lockInput($(id), amount, renderResult);
+  // Transportation: an amount, or a percent of salary (0 to 100).
+  const transportLimits = { max: LIMITS.amountMax, decimals: LIMITS.amountDecimals };
+  lockInput($('transport'), transportLimits, renderResult);
+  for (const r of document.querySelectorAll('input[name="tmode"]')) {
+    r.addEventListener('change', () => {
+      const pctMode = r.value === 'percent' && r.checked;
+      transportLimits.max = pctMode ? LIMITS.percentMax : LIMITS.amountMax;
+      const v = lockValue($('transport').value, transportLimits);
+      if (v === null) $('transport').value = '';
+      renderStatic();
+    });
+  }
   lockInput($('rate'), { max: LIMITS.rateMax, decimals: LIMITS.rateDecimals }, () => {
     state.rate.manual = true;
     state.rate.failed = false;

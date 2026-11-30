@@ -72,3 +72,12 @@ footer { text-align:center; padding:8px 0 24px; }
 a { color:var(--brand); }
 [hidden] { display:none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+
+details > summary { list-style:none; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+details > summary::-webkit-details-marker { display:none; }
+details > summary::after { content:'+'; font-family:var(--font-mono); color:var(--brand); font-size:1.3rem; line-height:1; }
+details[open] > summary::after { content:'\2212'; }
+details[open] > summary { margin-bottom:12px; }
+.seg.compact { flex:0 0 auto; }
+.seg.compact span { padding:10px 14px; white-space:nowrap; }
+.row > input[type=text] { flex:1; min-width:0; }

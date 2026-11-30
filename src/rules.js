@@ -30,6 +30,7 @@ export const CURRENCIES = Object.freeze(['ILS', 'USD', 'EUR', 'JOD']);
 export const LIMITS = Object.freeze({
   amountMax: 10000000,
   amountDecimals: 2,
+  percentMax: 100, // transportation entered as a percent of salary
   rateMin: 0.0001,
   rateMax: 1000,
   rateDecimals: 4,

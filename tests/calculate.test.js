@@ -150,3 +150,17 @@ test('fetchRate falls through failing sources and sends only a currency code', a
   const none = await fetchRate('USD', 'ILS', async () => { throw new Error('offline'); }, sources);
   assert.equal(none, null);
 });
+
+test('transportation as a percent of salary', () => {
+  const r = calc({ salary: 100000, transport: 4, transportMode: 'percent' });
+  assert.equal(r.transportEntered, 400000);
+  assert.equal(r.deductions.transport, 400000);
+  const over = calc({ salary: 100000, transport: 25, transportMode: 'percent' });
+  assert.equal(over.deductions.transport, 1000000);
+  assert.ok(over.notes.includes('transportCapped'));
+  assert.equal(calc({ salary: 100000, transport: 500, transportMode: 'percent' }).transportEntered, 10000000);
+  assert.equal(calc({ salary: 100000, transport: 5, transportMode: 'percent', sector: 'public' }).deductions.transport, 0);
+  // percent of salary does not depend on the currency rate
+  const usd = calculate({ ...base, currency: 'USD', rate: 4, salary: 25000, transport: 4, transportMode: 'percent' }, RULES);
+  assert.equal(usd.deductions.transport, 400000);
+});
