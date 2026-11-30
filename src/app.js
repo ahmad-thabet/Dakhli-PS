@@ -74,17 +74,18 @@ function renderResult() {
     fill(result, [el('p', T.emptyHint, 'muted')]);
   } else {
     const nodes = [];
+    const yearly = document.querySelector('input[name="rperiod"]:checked').value === 'yearly';
+    const takeHome = yearly ? out.takeHomeAnnual : out.takeHomeMonthly;
+    const taxShown = yearly ? out.tax : out.taxMonthly;
     const big = el('div', undefined, 'big');
     big.append(el('div', T.takeHome, 'bigLabel'));
-    big.append(el('div', ltr(`${money(out.takeHomeMonthly)} ILS`), 'bigNum num'));
-    big.append(el('div', T.perMonth, 'bigSub'));
-    big.append(el('div', `${ltr(`${money(out.takeHomeAnnual)} ILS`)} ${T.perYear}`, 'bigYear num'));
-    if (foreign) big.append(el('div', `${ltr(inCur(out.takeHomeMonthly))} ${T.perMonth}`, 'bigYear num'));
+    big.append(el('div', ltr(`${money(takeHome)} ILS`), 'bigNum num'));
+    big.append(el('div', yearly ? T.perYear : T.perMonth, 'bigSub'));
+    if (foreign) big.append(el('div', ltr(inCur(takeHome)), 'bigYear num'));
     nodes.push(big);
     const stats = el('div', undefined, 'stats');
     nodes.push(stats);
-    stats.append(row(`${T.incomeTax} (${T.perMonth})`, both(out.taxMonthly)));
-    stats.append(row(`${T.incomeTax} (${T.perYear})`, both(out.tax)));
+    stats.append(row(T.incomeTax, both(taxShown)));
     stats.append(row(T.effective, pct(out.effectiveRateBp)));
     if (foreign) stats.append(row(T.rate, ltr(`1 ${out.currency} = ${out.rate} ILS`)));
     for (const key of out.notes) nodes.push(el('p', T.notes[key], 'cap'));
@@ -164,7 +165,7 @@ function renderStatic() {
     appName: T.appName, tagline: T.tagline, langBtn: T.langButton, privacy: T.privacy,
     lblCurrency: T.currency, lblRate: T.rate, refreshBtn: T.refresh, lblSalary: T.salary,
     lblPeriod: `${T.monthly} / ${T.annual}`, optMonthly: T.monthly, optAnnual: T.annual,
-    lblSector: T.sector, optPrivate: T.private, optPublic: T.public, lblTransport: T.transport, secIncome: T.secIncome, secDeductions: T.secDeductions, optTAmount: T.tAmount,
+    lblSector: T.sector, optPrivate: T.private, optPublic: T.public, lblTransport: T.transport, secIncome: T.secIncome, secDeductions: T.secDeductions, optTAmount: T.tAmount, optRMonthly: T.monthly, optRYearly: T.yearly,
     transportHint: document.querySelector('input[name="tmode"]:checked').value === 'percent' ? T.transportHintPercent : T.transportHintAmount,
     lblFunds: T.funds, fundsHint: T.fundsHint, periodHint: T.periodHint, lblStudents: T.students,
     lblHousing: T.housing, housingHint: T.housingHint, lblHouseBuild: T.houseBuild,
@@ -243,7 +244,7 @@ function init() {
     state.rate.manual = false; // Refresh replaces a manual rate and resets the label
     loadRate();
   });
-  for (const n of document.querySelectorAll('input[type=radio], input[type=checkbox], #students')) n.addEventListener('change', renderResult);
+  for (const n of document.querySelectorAll('input[type=radio]:not([name=tmode]), input[type=checkbox], #students')) n.addEventListener('change', renderResult);
   $('themeBtn').addEventListener('click', () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     renderStatic();
