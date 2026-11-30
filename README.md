@@ -1,8 +1,31 @@
 # Dakhli (دخلي)
 
-A simple take-home pay calculator for employees in Palestine. Enter a salary and eligible deductions, see estimated income tax and net pay. Arabic (default, RTL) and English.
+**English** | [العربية](README.ar.md)
+
+[![CI](https://github.com/ahmad-thabet/Dakhli-PS/actions/workflows/test.yml/badge.svg)](https://github.com/ahmad-thabet/Dakhli-PS/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/ahmad-thabet/Dakhli-PS)](https://github.com/ahmad-thabet/Dakhli-PS/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+A simple take-home pay calculator for employees in Palestine. Enter a salary and eligible deductions, see estimated income tax and net pay. Arabic (default, RTL) and English. Live at https://dakhli-ps.vercel.app
 
 **Unofficial tool.** Not affiliated with any government body. It gives an estimate for information only, not tax or legal advice.
+
+## Screenshots
+
+| Arabic, light | English, dark |
+| --- | --- |
+| ![Arabic, light theme](docs/screenshots/ar-light.png) | ![English, dark theme](docs/screenshots/en-dark.png) |
+
+| Mobile, Arabic | Mobile, English |
+| --- | --- |
+| <img src="docs/screenshots/ar-mobile.png" width="300" alt="Arabic on mobile"> | <img src="docs/screenshots/en-mobile.png" width="300" alt="English on mobile"> |
+
+## Features
+
+- Monthly or yearly salary, in ILS, USD, EUR or JOD with an editable exchange rate.
+- Public or private sector. Transportation as an amount or a percent of salary.
+- Fund contributions, university students, housing loan interest and the one-time house-building exemption.
+- Arabic (right to left) and English, light and dark themes.
 
 ## Privacy promise
 
@@ -17,7 +40,7 @@ ES modules need a web server (opening `index.html` directly from disk will not l
 
 ```
 npm start        # python3 -m http.server 8080, then open http://localhost:8080
-npm test         # Node built-in test runner, no dependencies
+npm test         # Node built-in test runner, no dependencies (also runs in CI on every push to main and every pull request)
 ```
 
 ## Layout
