@@ -62,3 +62,19 @@ test('README links to existing screenshots and both languages', () => {
     assert.match(text, /actions\/workflows\/test\.yml\/badge\.svg/);
   }
 });
+
+test('security headers: CSP blocks plugins, framing and cross-origin access', () => {
+  const headers = JSON.parse(read('vercel.json')).headers[0].headers;
+  const get = (k) => headers.find((h) => h.key === k)?.value;
+  assert.match(get('Content-Security-Policy'), /object-src 'none'/);
+  assert.match(get('Content-Security-Policy'), /frame-ancestors 'none'/);
+  assert.doesNotMatch(get('Content-Security-Policy'), /unsafe-inline|unsafe-eval|\*/);
+  assert.equal(get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(get('Cross-Origin-Opener-Policy'), 'same-origin');
+  assert.equal(get('Cross-Origin-Resource-Policy'), 'same-origin');
+  assert.equal(get('X-Frame-Options'), 'DENY');
+});
+
+test('CI workflow uses read-only token permissions', () => {
+  assert.match(read('.github/workflows/test.yml'), /permissions:\s*\n\s+contents: read/);
+});
