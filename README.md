@@ -43,6 +43,12 @@ npm start        # python3 -m http.server 8080, then open http://localhost:8080
 npm test         # Node built-in test runner, no dependencies (also runs in CI on every push to main and every pull request)
 ```
 
+## Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/ahmad-thabet/Dakhli-PS)
+
+No setup needed: it is a static site with no environment variables or database, so it deploys as-is.
+
 ## Layout
 
 | File | Purpose |
