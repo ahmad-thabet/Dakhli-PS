@@ -43,6 +43,12 @@ npm start        # python3 -m http.server 8080، ثم افتح http://localhost:
 npm test         # مشغّل اختبارات Node المدمج، بلا أي اعتماديات (يعمل أيضًا في CI عند كل دفع إلى main وكل طلب دمج)
 ```
 
+## النشر على Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/ahmad-thabet/Dakhli-PS)
+
+بلا أي إعداد: موقع ثابت بلا متغيرات بيئة ولا قاعدة بيانات، فيُنشر كما هو.
+
 ## هيكل المشروع
 
 | الملف | الغرض |
